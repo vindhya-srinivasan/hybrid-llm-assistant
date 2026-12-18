@@ -1,0 +1,44 @@
+# Hermes v0.22.7 configuration for the CSCI 599 A3 assistant.
+# Copied into $HERMES_HOME on every container boot (code is the source of truth;
+# memories, sessions and cron jobs are restored from the bucket snapshot).
+
+model:
+  # Every model call goes to the local hybrid router (router/a3_router.py), which
+  # picks Gemma 4 on the laptop (via Tailscale) or NVIDIA NIM per request.
+  provider: custom
+  default: a3-router
+  base_url: http://127.0.0.1:8090/v1
+  api_key: a3-local-router          # not a secret: the router only listens on 127.0.0.1
+  context_length: 65536             # = served Gemma context; Hermes compresses below this
+
+timezone: America/Los_Angeles
+
+approvals:
+  mode: manual                      # never let an LLM "smart" reviewer approve actions
+
+memory:
+  memory_enabled: true
+  user_profile_enabled: true
+  nudge_interval: 0                 # no automatic memory nudges (untrusted email content)
+
+auxiliary:
+  background_review:
+    enabled: false                  # no background memory/skill writer forked after turns
+
+plugins:
+  enabled:
+    - a3-assistant
+
+web:
+  search_backend: ddgs              # DuckDuckGo, keyless
+
+tools:
+  tool_search:
+    enabled: off                    # small local model: give it the real tool list, no deferral
+
+# Small, explicit tool lists: no terminal, file or code-execution tools at all.
+platform_toolsets:
+  cli: [a3, web, memory, skills, session_search, clarify, todo]
+  telegram: [a3, web, memory, skills, session_search, clarify, todo]
+  api_server: [a3, web, memory, skills, session_search, todo]
+  cron: [a3, web, memory, skills]

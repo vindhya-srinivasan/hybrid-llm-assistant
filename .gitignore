@@ -1,0 +1,8 @@
+.env
+secrets.env
+*.json.key
+google_token.json
+google_client.json
+__pycache__/
+evidence/raw/
+.DS_Store

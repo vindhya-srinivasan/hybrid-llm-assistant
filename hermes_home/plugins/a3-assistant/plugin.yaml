@@ -1,0 +1,4 @@
+name: a3-assistant
+version: "1.0.0"
+description: "CSCI 599 A3 assistant tools: Gmail (read/draft, approval-gated send), Google Calendar (events, conflicts, free slots), Open-Meteo weather, activity journal, and security hooks."
+author: "CSCI 599 student (Vindhya)"

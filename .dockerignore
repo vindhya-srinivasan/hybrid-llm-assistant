@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+*.pyc
+.env
+.env.*
+!.env.example
+secrets*
+evidence/
+docs/
+skill-tap/
